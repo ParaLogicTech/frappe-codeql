@@ -19,7 +19,12 @@ edges
 | api.py:79:67:79:82 | ControlFlowNode for Attribute | api.py:79:67:79:91 | ControlFlowNode for Attribute() | provenance | dict.get |
 | api.py:79:67:79:91 | ControlFlowNode for Attribute() | api.py:79:23:79:92 | ControlFlowNode for Attribute() | provenance |  |
 | api.py:84:56:84:74 | ControlFlowNode for Attribute | api.py:84:23:84:82 | ControlFlowNode for Fstring | provenance |  |
-| api.py:95:32:95:39 | ControlFlowNode for sort_key | api.py:98:23:98:79 | ControlFlowNode for Fstring | provenance |  |
+| api.py:109:33:109:40 | ControlFlowNode for sort_key | api.py:112:23:112:79 | ControlFlowNode for Fstring | provenance |  |
+| api.py:116:40:116:44 | ControlFlowNode for other | api.py:119:2:119:9 | ControlFlowNode for sort_key | provenance |  |
+| api.py:119:2:119:9 | ControlFlowNode for sort_key | api.py:120:23:120:79 | ControlFlowNode for Fstring | provenance |  |
+| api.py:124:34:124:41 | ControlFlowNode for sort_key | api.py:127:23:127:79 | ControlFlowNode for Fstring | provenance |  |
+| api.py:131:31:131:38 | ControlFlowNode for sort_key | api.py:134:23:134:79 | ControlFlowNode for Fstring | provenance |  |
+| api.py:138:32:138:39 | ControlFlowNode for sort_key | api.py:141:23:141:79 | ControlFlowNode for Fstring | provenance |  |
 | report/r1/r1.py:4:13:4:19 | ControlFlowNode for filters | report/r1/r1.py:5:22:5:28 | ControlFlowNode for filters | provenance |  |
 | report/r1/r1.py:5:22:5:28 | ControlFlowNode for filters | report/r1/r1.py:8:14:8:20 | ControlFlowNode for filters | provenance |  |
 | report/r1/r1.py:8:14:8:20 | ControlFlowNode for filters | report/r1/r1.py:9:30:9:36 | ControlFlowNode for filters | provenance |  |
@@ -70,8 +75,17 @@ nodes
 | api.py:79:67:79:91 | ControlFlowNode for Attribute() | semmle.label | ControlFlowNode for Attribute() |
 | api.py:84:23:84:82 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
 | api.py:84:56:84:74 | ControlFlowNode for Attribute | semmle.label | ControlFlowNode for Attribute |
-| api.py:95:32:95:39 | ControlFlowNode for sort_key | semmle.label | ControlFlowNode for sort_key |
-| api.py:98:23:98:79 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
+| api.py:109:33:109:40 | ControlFlowNode for sort_key | semmle.label | ControlFlowNode for sort_key |
+| api.py:112:23:112:79 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
+| api.py:116:40:116:44 | ControlFlowNode for other | semmle.label | ControlFlowNode for other |
+| api.py:119:2:119:9 | ControlFlowNode for sort_key | semmle.label | ControlFlowNode for sort_key |
+| api.py:120:23:120:79 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
+| api.py:124:34:124:41 | ControlFlowNode for sort_key | semmle.label | ControlFlowNode for sort_key |
+| api.py:127:23:127:79 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
+| api.py:131:31:131:38 | ControlFlowNode for sort_key | semmle.label | ControlFlowNode for sort_key |
+| api.py:134:23:134:79 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
+| api.py:138:32:138:39 | ControlFlowNode for sort_key | semmle.label | ControlFlowNode for sort_key |
+| api.py:141:23:141:79 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
 | report/r1/r1.py:4:13:4:19 | ControlFlowNode for filters | semmle.label | ControlFlowNode for filters |
 | report/r1/r1.py:5:22:5:28 | ControlFlowNode for filters | semmle.label | ControlFlowNode for filters |
 | report/r1/r1.py:8:14:8:20 | ControlFlowNode for filters | semmle.label | ControlFlowNode for filters |
@@ -107,6 +121,10 @@ subpaths
 | api.py:74:23:74:85 | ControlFlowNode for Attribute() | api.py:73:15:73:18 | ControlFlowNode for name | api.py:74:23:74:85 | ControlFlowNode for Attribute() | This SQL query includes $@ without escaping. | api.py:73:15:73:18 | ControlFlowNode for name | request data |
 | api.py:79:23:79:92 | ControlFlowNode for Attribute() | api.py:79:67:79:82 | ControlFlowNode for Attribute | api.py:79:23:79:92 | ControlFlowNode for Attribute() | This SQL query includes $@ without escaping. | api.py:79:67:79:82 | ControlFlowNode for Attribute | request data |
 | api.py:84:23:84:82 | ControlFlowNode for Fstring | api.py:84:56:84:74 | ControlFlowNode for Attribute | api.py:84:23:84:82 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | api.py:84:56:84:74 | ControlFlowNode for Attribute | request data |
-| api.py:98:23:98:79 | ControlFlowNode for Fstring | api.py:95:32:95:39 | ControlFlowNode for sort_key | api.py:98:23:98:79 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | api.py:95:32:95:39 | ControlFlowNode for sort_key | request data |
+| api.py:112:23:112:79 | ControlFlowNode for Fstring | api.py:109:33:109:40 | ControlFlowNode for sort_key | api.py:112:23:112:79 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | api.py:109:33:109:40 | ControlFlowNode for sort_key | request data |
+| api.py:120:23:120:79 | ControlFlowNode for Fstring | api.py:116:40:116:44 | ControlFlowNode for other | api.py:120:23:120:79 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | api.py:116:40:116:44 | ControlFlowNode for other | request data |
+| api.py:127:23:127:79 | ControlFlowNode for Fstring | api.py:124:34:124:41 | ControlFlowNode for sort_key | api.py:127:23:127:79 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | api.py:124:34:124:41 | ControlFlowNode for sort_key | request data |
+| api.py:134:23:134:79 | ControlFlowNode for Fstring | api.py:131:31:131:38 | ControlFlowNode for sort_key | api.py:134:23:134:79 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | api.py:131:31:131:38 | ControlFlowNode for sort_key | request data |
+| api.py:141:23:141:79 | ControlFlowNode for Fstring | api.py:138:32:138:39 | ControlFlowNode for sort_key | api.py:141:23:141:79 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | api.py:138:32:138:39 | ControlFlowNode for sort_key | request data |
 | report/r1/r1.py:10:23:10:66 | ControlFlowNode for Fstring | report/r1/r1.py:4:13:4:19 | ControlFlowNode for filters | report/r1/r1.py:10:23:10:66 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | report/r1/r1.py:4:13:4:19 | ControlFlowNode for filters | request data |
 | report/r2/r2.py:11:23:11:75 | ControlFlowNode for Fstring | report/r2/r2.py:4:13:4:19 | ControlFlowNode for filters | report/r2/r2.py:11:23:11:75 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | report/r2/r2.py:4:13:4:19 | ControlFlowNode for filters | request data |

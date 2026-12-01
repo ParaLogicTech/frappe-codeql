@@ -92,6 +92,49 @@ def ok_allowlist(sort_key):
 
 
 @frappe.whitelist()
+def ok_allowlist_throw(sort_key):
+	if sort_key not in ("is_primary_address", "is_shipping_address"):
+		frappe.throw(frappe._("Invalid sort key {0}").format(sort_key))
+	return frappe.db.sql(f"select name from tabAddress order by `{sort_key}` desc")
+
+
+@frappe.whitelist()
+def ok_allowlist_raise(sort_key):
+	if sort_key not in {"is_primary_address", "is_shipping_address"}:
+		raise ValueError(sort_key)
+	return frappe.db.sql(f"select name from tabAddress order by `{sort_key}` desc")
+
+
+@frappe.whitelist()
+def bad_allowlist_falls_through(sort_key):
+	if sort_key not in ["is_primary_address", "is_shipping_address"]:
+		frappe.msgprint(frappe._("Invalid sort key"))
+	return frappe.db.sql(f"select name from tabAddress order by `{sort_key}` desc")  # BAD
+
+
+@frappe.whitelist()
+def bad_allowlist_reassigned(sort_key, other):
+	if sort_key not in ["is_primary_address", "is_shipping_address"]:
+		frappe.throw(frappe._("Invalid sort key"))
+	sort_key = other
+	return frappe.db.sql(f"select name from tabAddress order by `{sort_key}` desc")  # BAD
+
+
+@frappe.whitelist()
+def bad_allowlist_other_variable(sort_key, other):
+	if other not in ["is_primary_address", "is_shipping_address"]:
+		frappe.throw(frappe._("Invalid sort key"))
+	return frappe.db.sql(f"select name from tabAddress order by `{sort_key}` desc")  # BAD
+
+
+@frappe.whitelist()
+def bad_allowlist_not_literal(sort_key, allowed):
+	if sort_key not in allowed:
+		frappe.throw(frappe._("Invalid sort key"))
+	return frappe.db.sql(f"select name from tabAddress order by `{sort_key}` desc")  # BAD
+
+
+@frappe.whitelist()
 def bad_allowlist_other_branch(sort_key):
 	if sort_key in ["is_primary_address", "is_shipping_address"]:
 		return

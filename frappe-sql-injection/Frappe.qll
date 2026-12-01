@@ -87,6 +87,70 @@ class FrappeSanitizer extends DataFlow::Node {
     or
     // checked against fixed values: `if sort_key not in ["a", "b"]: return`
     this instanceof ConstCompareBarrier
+    or
+    this instanceof AllowlistGuardBarrier
+  }
+}
+
+/** A list, tuple or set of literals: `["a", "b"]`. */
+private predicate isLiteralCollection(Expr e) {
+  (e instanceof List or e instanceof Tuple or e instanceof Set) and
+  forall(Expr elt | elt = [e.(List).getAnElt(), e.(Tuple).getAnElt(), e.(Set).getAnElt()] |
+    elt instanceof ImmutableLiteral
+  )
+}
+
+/**
+ * A statement after which the code below it doesn't run. frappe isn't in the database, so CodeQL can't see that
+ * `frappe.throw` raises.
+ */
+private predicate endsBlock(Stmt s) {
+  s instanceof Return
+  or
+  s instanceof Raise
+  or
+  s.(ExprStmt).getValue() = frappe().getMember("throw").getACall().asExpr()
+}
+
+/** The versions of a variable that come from an assignment or parameter, looking through tests and joins. */
+private EssaVariable assignedVersion(EssaVariable v) {
+  result =
+    assignedVersion([
+        v.getDefinition().(EssaEdgeRefinement).getInput(),
+        v.getDefinition().(EssaNodeRefinement).getInput(),
+        v.getDefinition().(PhiFunction).getAnInput()
+      ])
+  or
+  not v.getDefinition() instanceof EssaEdgeRefinement and
+  not v.getDefinition() instanceof EssaNodeRefinement and
+  not v.getDefinition() instanceof PhiFunction and
+  result = v
+}
+
+/**
+ * A use of a variable after `if x not in ["a", "b"]: frappe.throw(...)` (or `raise`/`return`), with no `else` and
+ * no new value for `x` in between. `ConstCompareBarrier` only covers `raise`/`return`.
+ */
+class AllowlistGuardBarrier extends DataFlow::CfgNode {
+  AllowlistGuardBarrier() {
+    exists(
+      If ifStmt, Compare test, Name checked, EssaVariable var, EssaVariable useVar,
+      ControlFlowNode testNode
+    |
+      ifStmt.getTest() = test and
+      test.getOp(0) instanceof NotIn and
+      test.getLeft() = checked and
+      isLiteralCollection(test.getComparator(0)) and
+      not exists(ifStmt.getOrelse()) and
+      endsBlock(ifStmt.getBody().getLastItem()) and
+      var.getASourceUse().getNode() = checked and
+      // the value used is the one checked: no assignment in between, only versions CodeQL adds at tests and joins
+      forex(EssaVariable origin | origin = assignedVersion(useVar) | origin = assignedVersion(var)) and
+      useVar.getASourceUse() = this.getNode() and
+      testNode.getNode() = test and
+      testNode.strictlyDominates(this.getNode()) and
+      not ifStmt.getBody().getAnItem().contains(this.getNode().getNode())
+    )
   }
 }
 
