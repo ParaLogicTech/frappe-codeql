@@ -45,6 +45,21 @@ database doesn't include DocType JSON. In the workflow, before `codeql-action/in
 
 and add `/codeql_frappe_field_types.py` to the app's `.gitignore`.
 
+## Scanning an app locally
+
+The CodeQL CLI needs the queries on disk, so clone this repo once (e.g. next to the bench) and `git pull` to update.
+With the [CodeQL CLI](https://github.com/github/codeql-action/releases) at the version the workflows pin, from the
+app's folder:
+
+```
+python3 ../frappe-codeql/frappe-sql-injection/generate_field_types.py . > codeql_frappe_field_types.py
+codeql database create /tmp/app-db --language=python --source-root=. --overwrite
+rm codeql_frappe_field_types.py
+codeql database analyze /tmp/app-db ../frappe-codeql/frappe-sql-injection --format=sarif-latest --output=app.sarif
+```
+
+Unlike CI, a local scan doesn't apply `paths-ignore`: ignore results in `test_*.py` files.
+
 ## Tests
 
 ```
