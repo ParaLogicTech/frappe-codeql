@@ -1,0 +1,36 @@
+name: Query Tests
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: tests-${{ github.event_name }}-${{ github.event.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # Pinned to the version the apps' CodeQL workflows use; upgrade together in a commit of its own
+  CODEQL_BUNDLE: https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.4/codeql-bundle-linux64.tar.gz
+
+jobs:
+  query-tests:
+    name: Frappe Query Tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install CodeQL
+        run: |
+          curl -sSfL "$CODEQL_BUNDLE" | tar -xz -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/codeql" >> "$GITHUB_PATH"
+
+      - name: Run query tests
+        run: codeql test run frappe-sql-injection/tests
