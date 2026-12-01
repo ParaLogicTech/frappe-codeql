@@ -28,3 +28,23 @@ def ok_event_conditions(filters):
 
 	conditions = get_event_conditions("Appointment", filters)
 	return frappe.db.sql(f"select name from tabAppointment where docstatus < 2 {conditions}")
+
+
+def ok_nested_set_bounds(item_group):
+	lft, rgt = frappe.db.get_value("Item Group", item_group, ["lft", "rgt"])
+	return frappe.db.sql(f"select name from `tabItem Group` where lft >= {lft} and rgt <= {rgt}")
+
+
+def ok_nested_set_bounds_dict(warehouse):
+	details = frappe.db.get_value("Warehouse", warehouse, ["lft", "rgt"], as_dict=1)
+	return frappe.db.sql("select name from tabWarehouse where lft >= %s and rgt <= %s" % (details.lft, details["rgt"]))
+
+
+def ok_nested_set_bounds_prefixed(cost_center):
+	cc_lft, cc_rgt = frappe.get_cached_value("Cost Center", cost_center, ["lft", "rgt"])
+	return frappe.db.sql(f"select name from `tabCost Center` where lft >= {cc_lft} and rgt <= {cc_rgt}")
+
+
+def bad_other_field_of_tree(item_group):
+	details = frappe.db.get_value("Item Group", item_group, ["lft", "rgt", "parent_item_group"], as_dict=1)
+	return frappe.db.sql(f"select name from tabItem where item_group = '{details.parent_item_group}'")  # BROAD (stored value)
