@@ -261,6 +261,19 @@ predicate isNonFieldAttributeRead(DataFlow::Node n) {
 }
 
 /**
+ * A read of a tree record's `lft` or `rgt`: integers frappe's nested set code sets, not values users save.
+ * Covers variables named `lft`, `rgt` or ending in `_lft`/`_rgt` (`lft, rgt = frappe.db.get_value(...)`), and
+ * `details.lft` / `details["rgt"]`.
+ */
+predicate isNestedSetBoundRead(DataFlow::Node n) {
+  n.asExpr().(Name).getId().regexpMatch("(\\w+_)?(lft|rgt)")
+  or
+  n.(DataFlow::AttrRead).getAttributeName() = ["lft", "rgt"]
+  or
+  n.asExpr().(Subscript).getIndex().(StringLiteral).getText() = ["lft", "rgt"]
+}
+
+/**
  * A fieldname that is a Link, Dynamic Link or Select field in every DocType of the app, as listed in the generated
  * `codeql_frappe_field_types` module (see `generate_field_types.py`).
  */

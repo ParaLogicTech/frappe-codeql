@@ -84,7 +84,9 @@ module BroadConfig implements DataFlow::ConfigSig {
     not DocumentFlow::flowTo(n)
   }
 
-  predicate isBarrier(DataFlow::Node n) { n instanceof FrappeSanitizer or isNonFieldAttributeRead(n) }
+  predicate isBarrier(DataFlow::Node n) {
+    n instanceof FrappeSanitizer or isNonFieldAttributeRead(n) or isNestedSetBoundRead(n)
+  }
 
   predicate isAdditionalFlowStep(DataFlow::Node pred, DataFlow::Node succ) {
     frappeTaintStep(pred, succ)
