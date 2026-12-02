@@ -17,6 +17,11 @@ def stored_doc_field(name):
 	return frappe.db.sql(f"select * from tabX where a = '{doc.customer_name}'")  # BROAD (stored value)
 
 
+def stored_time(name):
+	posting_time = frappe.db.get_value("Stock Ledger Entry", name, "posting_time")
+	return frappe.db.sql(f"select * from tabX where posting_time <= '{frappe.utils.get_time(posting_time)}'")
+
+
 def stored_number():
 	limit = frappe.db.get_single_value("System Settings", "page_length")
 	return frappe.db.sql("select * from tabX limit {0}".format(frappe.utils.cint(limit)))
