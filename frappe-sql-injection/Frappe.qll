@@ -72,7 +72,7 @@ class FrappeSanitizer extends DataFlow::Node {
   FrappeSanitizer() {
     this = frappe().getMember("db").getMember("escape").getACall()
     or
-    this = frappe().getMember("utils").getMember(["cint", "flt", "getdate", "get_datetime", "get_timedelta"]).getACall()
+    this = frappe().getMember("utils").getMember(["cint", "flt", "getdate", "get_datetime", "get_time", "get_timedelta"]).getACall()
     or
     this = frappe().getMember(["cint", "flt"]).getACall()
     or

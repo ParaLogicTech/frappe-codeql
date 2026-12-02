@@ -1,5 +1,5 @@
 import frappe
-from frappe.utils import cint, cstr
+from frappe.utils import cint, cstr, get_time
 
 
 @frappe.whitelist()
@@ -36,6 +36,11 @@ def ok_escaped(name):
 @frappe.whitelist()
 def ok_cint(limit):
 	return frappe.db.sql("select * from tabItem limit {0}".format(cint(limit)))
+
+
+@frappe.whitelist()
+def ok_get_time(posting_time):
+	return frappe.db.sql(f"select * from tabX where posting_time <= '{get_time(posting_time)}'")
 
 
 @frappe.whitelist()
