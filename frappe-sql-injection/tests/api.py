@@ -144,3 +144,23 @@ def bad_allowlist_other_branch(sort_key):
 	if sort_key in ["is_primary_address", "is_shipping_address"]:
 		return
 	return frappe.db.sql(f"select name from tabAddress order by `{sort_key}` desc")  # BAD
+
+
+@frappe.whitelist()
+def ok_after_get_meta(doctype):
+	date_field = "posting_date" if frappe.get_meta(doctype).has_field("posting_date") else "creation"
+	return frappe.db.sql(f"select name from `tab{doctype}` where {date_field} > '2020-01-01'")
+
+
+@frappe.whitelist()
+def bad_reassigned_after_get_meta(doctype, other):
+	frappe.get_meta(doctype)
+	doctype = other
+	return frappe.db.sql(f"select name from `tab{doctype}`")  # BAD
+
+
+@frappe.whitelist()
+def bad_get_meta_in_branch(doctype, check):
+	if check:
+		frappe.get_meta(doctype)
+	return frappe.db.sql(f"select name from `tab{doctype}`")  # BAD

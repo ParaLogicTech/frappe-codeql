@@ -12,6 +12,8 @@ edges
 | broad.py:54:12:54:104 | ControlFlowNode for Attribute() | broad.py:54:2:54:8 | ControlFlowNode for details | provenance |  |
 | broad.py:55:71:55:77 | ControlFlowNode for details | broad.py:55:71:55:95 | ControlFlowNode for Attribute | provenance | Config |
 | broad.py:55:71:55:95 | ControlFlowNode for Attribute | broad.py:55:23:55:98 | ControlFlowNode for Fstring | provenance |  |
+| broad.py:69:6:69:6 | ControlFlowNode for d | broad.py:70:17:70:44 | ControlFlowNode for Fstring | provenance |  |
+| broad.py:69:11:69:105 | ControlFlowNode for Attribute() | broad.py:69:6:69:6 | ControlFlowNode for d | provenance |  |
 | controller.py:51:15:51:18 | ControlFlowNode for self | controller.py:52:55:52:58 | ControlFlowNode for self | provenance |  |
 | controller.py:52:55:52:58 | ControlFlowNode for self | controller.py:52:55:52:65 | ControlFlowNode for Attribute | provenance | Config |
 | controller.py:52:55:52:58 | ControlFlowNode for self | controller.py:53:50:53:53 | ControlFlowNode for self | provenance |  |
@@ -42,6 +44,9 @@ nodes
 | broad.py:55:23:55:98 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
 | broad.py:55:71:55:77 | ControlFlowNode for details | semmle.label | ControlFlowNode for details |
 | broad.py:55:71:55:95 | ControlFlowNode for Attribute | semmle.label | ControlFlowNode for Attribute |
+| broad.py:69:6:69:6 | ControlFlowNode for d | semmle.label | ControlFlowNode for d |
+| broad.py:69:11:69:105 | ControlFlowNode for Attribute() | semmle.label | ControlFlowNode for Attribute() |
+| broad.py:70:17:70:44 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
 | controller.py:51:15:51:18 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
 | controller.py:52:17:52:68 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
 | controller.py:52:55:52:58 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
@@ -61,6 +66,7 @@ subpaths
 | broad.py:12:23:12:92 | ControlFlowNode for Fstring | broad.py:11:30:11:33 | ControlFlowNode for name | broad.py:12:23:12:92 | ControlFlowNode for Fstring | This SQL query may include $@ without escaping. | broad.py:11:30:11:33 | ControlFlowNode for name | request data |
 | broad.py:17:23:17:75 | ControlFlowNode for Fstring | broad.py:16:8:16:39 | ControlFlowNode for Attribute() | broad.py:17:23:17:75 | ControlFlowNode for Fstring | This SQL query may include $@ without escaping. | broad.py:16:8:16:39 | ControlFlowNode for Attribute() | a value read from the database |
 | broad.py:55:23:55:98 | ControlFlowNode for Fstring | broad.py:54:12:54:104 | ControlFlowNode for Attribute() | broad.py:55:23:55:98 | ControlFlowNode for Fstring | This SQL query may include $@ without escaping. | broad.py:54:12:54:104 | ControlFlowNode for Attribute() | a value read from the database |
+| broad.py:70:17:70:44 | ControlFlowNode for Fstring | broad.py:69:11:69:105 | ControlFlowNode for Attribute() | broad.py:70:17:70:44 | ControlFlowNode for Fstring | This SQL query may include $@ without escaping. | broad.py:69:11:69:105 | ControlFlowNode for Attribute() | a value read from the database |
 | controller.py:52:17:52:68 | ControlFlowNode for Fstring | controller.py:51:15:51:18 | ControlFlowNode for self | controller.py:52:17:52:68 | ControlFlowNode for Fstring | This SQL query may include $@ without escaping. | controller.py:51:15:51:18 | ControlFlowNode for self | fields of this document |
 | controller.py:53:17:53:76 | ControlFlowNode for Fstring | controller.py:51:15:51:18 | ControlFlowNode for self | controller.py:53:17:53:76 | ControlFlowNode for Fstring | This SQL query may include $@ without escaping. | controller.py:51:15:51:18 | ControlFlowNode for self | fields of this document |
 | controller.py:55:18:55:67 | ControlFlowNode for Fstring | controller.py:51:15:51:18 | ControlFlowNode for self | controller.py:55:18:55:67 | ControlFlowNode for Fstring | This SQL query may include $@ without escaping. | controller.py:51:15:51:18 | ControlFlowNode for self | fields of this document |
