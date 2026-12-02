@@ -53,3 +53,18 @@ def ok_nested_set_bounds_prefixed(cost_center):
 def bad_other_field_of_tree(item_group):
 	details = frappe.db.get_value("Item Group", item_group, ["lft", "rgt", "parent_item_group"], as_dict=1)
 	return frappe.db.sql(f"select name from tabItem where item_group = '{details.parent_item_group}'")  # BROAD (stored value)
+
+
+def ok_metadata_sql(company):
+	for doctype in frappe.db.sql_list("select parent from tabDocField where fieldtype = 'Link' and options = 'Company'"):
+		frappe.db.sql(f"delete from `tab{doctype}` where company = %s", company)
+
+
+def ok_metadata_get_all():
+	for df in frappe.get_all("DocField", fields=["parent", "fieldname"]):
+		frappe.db.sql(f"select `{df.fieldname}` from `tab{df.parent}`")
+
+
+def bad_metadata_joined_with_other_table():
+	for d in frappe.db.sql_list("select f.parent from tabDocField f join tabCustomer c on c.name = f.label"):
+		frappe.db.sql(f"select name from `tab{d}`")  # BROAD (stored value)

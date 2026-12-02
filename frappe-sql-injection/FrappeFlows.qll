@@ -42,18 +42,45 @@ module DocumentFlow = TaintTracking::Global<DocumentConfig>;
 /** Values read back from the database. Users may have saved them, in this or another document. */
 class FrappeStoredValueSource extends DataFlow::Node {
   FrappeStoredValueSource() {
-    this =
-      frappe()
-          .getMember("db")
-          .getMember(["get_value", "get_values", "get_single_value", "get_all", "get_list", "sql", "sql_list"])
-          .getACall()
-    or
-    this =
-      frappe()
-          .getMember(["get_doc", "get_cached_doc", "get_last_doc", "get_single", "get_cached_value", "get_all",
-                "get_list"])
-          .getACall()
+    (
+      this =
+        frappe()
+            .getMember("db")
+            .getMember(["get_value", "get_values", "get_single_value", "get_all", "get_list", "sql", "sql_list"])
+            .getACall()
+      or
+      this =
+        frappe()
+            .getMember(["get_doc", "get_cached_doc", "get_last_doc", "get_single", "get_cached_value", "get_all",
+                  "get_list"])
+            .getACall()
+    ) and
+    not isMetadataRead(this)
   }
+}
+
+/**
+ * DocTypes that describe other DocTypes. Only developers and System Managers edit them, and frappe checks their
+ * names and fieldnames, so reads from them give table and column names, not values users save.
+ */
+string metadataDocType() { result = ["DocType", "DocField", "Custom Field"] }
+
+/**
+ * A read from a metadata DocType: `frappe.get_all("DocField", ...)`, or a raw query on one of their tables only,
+ * such as `select parent from tabDocField where ...`.
+ */
+predicate isMetadataRead(API::CallNode call) {
+  [call.getArg(0), call.getArgByName("doctype")].asExpr().(StringLiteral).getText() = metadataDocType() and
+  not call = frappe().getMember("db").getMember(["sql", "sql_list"]).getACall()
+  or
+  call = frappe().getMember("db").getMember(["sql", "sql_list"]).getACall() and
+  exists(string query, string table |
+    query = [call.getArg(0), call.getArgByName("query")].asExpr().(StringLiteral).getText() and
+    table = metadataDocType() and
+    query.regexpMatch("(?is).*\\bfrom\\s+`?tab" + table + "`?(\\s.*)?") and
+    // no other table: one `tab` and no join or subquery
+    count(query.indexOf("tab")) = 1
+  )
 }
 
 /** Anything reachable through the frappe API: `frappe.x`, `frappe.x.y`, `frappe.get_doc(...).z`, ... */

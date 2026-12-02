@@ -89,6 +89,8 @@ class FrappeSanitizer extends DataFlow::Node {
     this instanceof ConstCompareBarrier
     or
     this instanceof AllowlistGuardBarrier
+    or
+    this instanceof GetMetaBarrier
   }
 }
 
@@ -150,6 +152,23 @@ class AllowlistGuardBarrier extends DataFlow::CfgNode {
       testNode.getNode() = test and
       testNode.strictlyDominates(this.getNode()) and
       not ifStmt.getBody().getAnItem().contains(this.getNode().getNode())
+    )
+  }
+}
+
+/**
+ * A use of a variable after `frappe.get_meta(x)`, with no new value for `x` in between. `get_meta` raises unless `x`
+ * is an existing DocType, and DocType names can't contain quotes or backticks, so `x` is safe as a table name.
+ */
+class GetMetaBarrier extends DataFlow::CfgNode {
+  GetMetaBarrier() {
+    exists(API::CallNode call, Name arg, EssaVariable var, EssaVariable useVar |
+      call = frappe().getMember("get_meta").getACall() and
+      call.getArg(0).asExpr() = arg and
+      var.getASourceUse().getNode() = arg and
+      forex(EssaVariable origin | origin = assignedVersion(useVar) | origin = assignedVersion(var)) and
+      useVar.getASourceUse() = this.getNode() and
+      call.asCfgNode().strictlyDominates(this.getNode())
     )
   }
 }
