@@ -326,11 +326,12 @@ predicate isNestedSetBoundRead(DataFlow::Node n) {
 
 /**
  * A fieldname that is a Link, Dynamic Link or Select field in every DocType of the app, as listed in the generated
- * `codeql_frappe_field_types` module (see `generate_field_types.py`).
+ * `codeql_frappe_field_types.py` (see `generate_field_types.py`).
  */
 string linkOrSelectField() {
   exists(AssignStmt a, StringLiteral s |
-    a.getEnclosingModule().getName().regexpMatch("(.*\\.)?codeql_frappe_field_types") and
+    // By file name: in a real scan the file is in the app's root, where it has no module name
+    a.getLocation().getFile().getBaseName() = "codeql_frappe_field_types.py" and
     a.getATarget().(Name).getId() = "LINK_OR_SELECT_FIELDS" and
     s.getParentNode() = a.getValue() and
     result = s.getText()

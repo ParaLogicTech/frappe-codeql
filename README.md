@@ -66,7 +66,11 @@ Unlike CI, a local scan doesn't apply `paths-ignore`: ignore results in `test_*.
 
 ```
 codeql test run frappe-sql-injection/tests
+frappe-sql-injection/tests/check_real_scan.sh
 ```
+
+The second one builds a database the way the apps' workflows do and checks that the Link and Select field list is read,
+which `codeql test run` can't show.
 
 `--learn` rewrites the `.expected` files; check the `#select` rows against the `# BAD` / `# BROAD` markers in the
 test files. The test folder must stay named `tests/`, so Semgrep's default ignore skips its deliberately vulnerable
