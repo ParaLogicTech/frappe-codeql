@@ -26,6 +26,10 @@ edges
 | controller.py:54:12:54:21 | ControlFlowNode for Attribute | controller.py:54:7:54:7 | ControlFlowNode for d | provenance |  |
 | controller.py:55:51:55:51 | ControlFlowNode for d | controller.py:55:51:55:64 | ControlFlowNode for Attribute | provenance | Config |
 | controller.py:55:51:55:64 | ControlFlowNode for Attribute | controller.py:55:18:55:67 | ControlFlowNode for Fstring | provenance |  |
+| doctype/sales_cart/sales_cart.py:7:15:7:18 | ControlFlowNode for self | doctype/sales_cart/sales_cart.py:8:50:8:53 | ControlFlowNode for self | provenance |  |
+| doctype/sales_cart/sales_cart.py:8:50:8:53 | ControlFlowNode for self | doctype/sales_cart/sales_cart.py:9:50:9:53 | ControlFlowNode for self | provenance |  |
+| doctype/sales_cart/sales_cart.py:9:50:9:53 | ControlFlowNode for self | doctype/sales_cart/sales_cart.py:9:50:9:60 | ControlFlowNode for Attribute | provenance | Config |
+| doctype/sales_cart/sales_cart.py:9:50:9:60 | ControlFlowNode for Attribute | doctype/sales_cart/sales_cart.py:9:17:9:63 | ControlFlowNode for Fstring | provenance |  |
 nodes
 | broad.py:6:2:6:10 | ControlFlowNode for territory | semmle.label | ControlFlowNode for territory |
 | broad.py:6:14:6:67 | ControlFlowNode for Attribute() | semmle.label | ControlFlowNode for Attribute() |
@@ -60,6 +64,11 @@ nodes
 | controller.py:55:18:55:67 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
 | controller.py:55:51:55:51 | ControlFlowNode for d | semmle.label | ControlFlowNode for d |
 | controller.py:55:51:55:64 | ControlFlowNode for Attribute | semmle.label | ControlFlowNode for Attribute |
+| doctype/sales_cart/sales_cart.py:7:15:7:18 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
+| doctype/sales_cart/sales_cart.py:8:50:8:53 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
+| doctype/sales_cart/sales_cart.py:9:17:9:63 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
+| doctype/sales_cart/sales_cart.py:9:50:9:53 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
+| doctype/sales_cart/sales_cart.py:9:50:9:60 | ControlFlowNode for Attribute | semmle.label | ControlFlowNode for Attribute |
 subpaths
 #select
 | broad.py:7:23:7:75 | ControlFlowNode for Fstring | broad.py:6:14:6:67 | ControlFlowNode for Attribute() | broad.py:7:23:7:75 | ControlFlowNode for Fstring | This SQL query may include $@ without escaping. | broad.py:6:14:6:67 | ControlFlowNode for Attribute() | a value read from the database |
@@ -70,3 +79,4 @@ subpaths
 | controller.py:52:17:52:68 | ControlFlowNode for Fstring | controller.py:51:15:51:18 | ControlFlowNode for self | controller.py:52:17:52:68 | ControlFlowNode for Fstring | This SQL query may include $@ without escaping. | controller.py:51:15:51:18 | ControlFlowNode for self | fields of this document |
 | controller.py:53:17:53:76 | ControlFlowNode for Fstring | controller.py:51:15:51:18 | ControlFlowNode for self | controller.py:53:17:53:76 | ControlFlowNode for Fstring | This SQL query may include $@ without escaping. | controller.py:51:15:51:18 | ControlFlowNode for self | fields of this document |
 | controller.py:55:18:55:67 | ControlFlowNode for Fstring | controller.py:51:15:51:18 | ControlFlowNode for self | controller.py:55:18:55:67 | ControlFlowNode for Fstring | This SQL query may include $@ without escaping. | controller.py:51:15:51:18 | ControlFlowNode for self | fields of this document |
+| doctype/sales_cart/sales_cart.py:9:17:9:63 | ControlFlowNode for Fstring | doctype/sales_cart/sales_cart.py:7:15:7:18 | ControlFlowNode for self | doctype/sales_cart/sales_cart.py:9:17:9:63 | ControlFlowNode for Fstring | This SQL query may include $@ without escaping. | doctype/sales_cart/sales_cart.py:7:15:7:18 | ControlFlowNode for self | fields of this document |

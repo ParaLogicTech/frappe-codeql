@@ -1,6 +1,7 @@
 /** Taint-tracking configurations shared by the Frappe SQL injection queries. */
 
 import python
+import codeql.util.Boolean
 import semmle.python.dataflow.new.DataFlow
 import semmle.python.dataflow.new.TaintTracking
 import semmle.python.ApiGraphs
@@ -23,21 +24,31 @@ module RequestConfig implements DataFlow::ConfigSig {
 module RequestFlow = TaintTracking::Global<RequestConfig>;
 
 /** Strict tier: fields of the document a controller method or `doc_events` hook works on. */
-module DocumentConfig implements DataFlow::ConfigSig {
-  predicate isSource(DataFlow::Node n) { n instanceof FrappeDocumentSource }
+module DocumentConfig implements DataFlow::StateConfigSig {
+  /** Whether the document may belong to another app, where the list of Link and Select fields doesn't apply. */
+  class FlowState = Boolean;
 
-  predicate isBarrierIn(DataFlow::Node n) { isSource(n) }
+  predicate isSource(DataFlow::Node n, FlowState otherApps) {
+    n instanceof FrappeDocumentSource and
+    if mayBeOtherAppsDocument(n) then otherApps = true else otherApps = false
+  }
 
-  predicate isSink(DataFlow::Node n) { n instanceof FrappeSqlSink }
+  predicate isBarrierIn(DataFlow::Node n) { isSource(n, _) }
+
+  predicate isSink(DataFlow::Node n, FlowState otherApps) { n instanceof FrappeSqlSink and exists(otherApps) }
 
   predicate isBarrier(DataFlow::Node n) {
-    n instanceof FrappeSanitizer or isNonFieldAttributeRead(n) or isLinkOrSelectFieldRead(n)
+    n instanceof FrappeSanitizer or isNonFieldAttributeRead(n)
+  }
+
+  predicate isBarrier(DataFlow::Node n, FlowState otherApps) {
+    isLinkOrSelectFieldRead(n) and otherApps = false
   }
 
   predicate isAdditionalFlowStep(DataFlow::Node pred, DataFlow::Node succ) { frappeTaintStep(pred, succ) }
 }
 
-module DocumentFlow = TaintTracking::Global<DocumentConfig>;
+module DocumentFlow = TaintTracking::GlobalWithState<DocumentConfig>;
 
 /** Values read back from the database. Users may have saved them, in this or another document. */
 class FrappeStoredValueSource extends DataFlow::Node {
