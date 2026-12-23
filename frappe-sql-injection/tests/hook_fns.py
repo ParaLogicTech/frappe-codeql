@@ -3,6 +3,7 @@ import frappe
 
 def validate_customer(doc, method=None):
 	frappe.db.sql(f"select * from tabX where a = '{doc.customer_name}'")  # BAD
+	frappe.db.sql(f"select * from tabX where a = '{doc.status}'")  # BAD (another app's DocType)
 	frappe.db.sql(f"select * from `tab{doc.doctype}` where name = %s", doc.name)
 	frappe.db.sql("select * from tabX where a = %s", doc.customer_name)
 	set_party(doc)

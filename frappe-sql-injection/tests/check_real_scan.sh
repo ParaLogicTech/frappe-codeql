@@ -1,20 +1,29 @@
 #!/usr/bin/env bash
-# Scans this folder like an app's workflow does and checks that the Link/Select field list is read.
-# `codeql test run` can't check this: it gives files in the root a module name, a real scan doesn't.
+# Scans a copy of this folder like an app's workflow does and checks that the Link/Select field list is generated and
+# read. `codeql test run` can't check this: it gives files in the root a module name, a real scan doesn't.
 set -euo pipefail
 
 tests=$(cd "$(dirname "$0")" && pwd)
 out=$(mktemp -d)
 trap 'rm -r "$out"' EXIT
 
-codeql database create "$out/db" --language=python --source-root="$tests"
+# laid out like an app: the code in a package, the generated list next to it
+mkdir -p "$out/app/sample_app"
+cd "$out/app"
+cp -r "$tests"/*.py "$tests/doctype" sample_app
+rm sample_app/codeql_frappe_field_types.py
+find sample_app -type d -exec touch {}/__init__.py \;
+python3 "$tests/../generate_field_types.py" . > codeql_frappe_field_types.py
+
+codeql database create "$out/db" --language=python --source-root=.
 codeql database analyze "$out/db" "$tests/../FrappeSqlInjectionDocumentField.ql" --format=csv --output="$out/strict.csv"
 codeql database analyze "$out/db" "$tests/../FrappeSqlInjectionBroad.ql" --format=csv --output="$out/broad.csv"
 
-lines=$(grep -nE '# BROAD \((Link|Select)' "$tests/controller.py" | cut -d: -f1)
+lines=$(grep -rnE '# BROAD \((Link|Select)' --include=*.py sample_app | cut -d: -f1,2)
 for line in $lines; do
-	if grep -q "\"/controller.py\",\"$line\"," "$out/strict.csv" || ! grep -q "\"/controller.py\",\"$line\"," "$out/broad.csv"; then
-		echo "controller.py:$line reads a Link or Select field, so only the broad query should report it"
+	alert="\"/${line%%:*}\",\"${line##*:}\","
+	if grep -qF "$alert" "$out/strict.csv" || ! grep -qF "$alert" "$out/broad.csv"; then
+		echo "$line reads a Link or Select field, so only the broad query should report it"
 		exit 1
 	fi
 done

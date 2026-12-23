@@ -35,7 +35,8 @@ paths-ignore:
 ```
 
 The queries read the app's Link and Select fieldnames from a module generated before the scan, since CodeQL's
-database doesn't include DocType JSON. In the workflow, before `codeql-action/init`:
+database doesn't include DocType JSON. The list doesn't apply to classes in `override_doctype_class` or `doc_events`
+functions, whose DocType may be another app's: their fields all count as free text. In the workflow, before `codeql-action/init`:
 
 ```yaml
 - name: List Link and Select fields
@@ -69,8 +70,8 @@ codeql test run frappe-sql-injection/tests
 frappe-sql-injection/tests/check_real_scan.sh
 ```
 
-The second one builds a database the way the apps' workflows do and checks that the Link and Select field list is read,
-which `codeql test run` can't show.
+The second one generates the Link and Select field list and builds a database the way the apps' workflows do, and checks
+that the list is read, which `codeql test run` can't show.
 
 `--learn` rewrites the `.expected` files; check the `#select` rows against the `# BAD` / `# BROAD` markers in the
 test files. The test folder must stay named `tests/`, so Semgrep's default ignore skips its deliberately vulnerable

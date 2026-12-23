@@ -303,6 +303,19 @@ class FrappeDocumentSource extends DataFlow::ParameterNode {
   }
 }
 
+/**
+ * A document whose DocType may belong to another app: `self` in a class named in `override_doctype_class` or in a
+ * class of the app that it extends, and `doc` in a `doc_events` hook function. The app's list of Link and Select
+ * fields doesn't cover its fields: a field that is a Link in the app's own DocTypes can be free text in this one.
+ */
+predicate mayBeOtherAppsDocument(FrappeDocumentSource n) {
+  exists(Function f | n.getParameter() = f.getArg(0) |
+    exists(Class c | isDocTypeClassOverride(c) | f.getScope() = Dispatch::getADirectSuperclass*(c))
+    or
+    isDocEventHook(f)
+  )
+}
+
 /** Attributes of a document that aren't values a user can save. */
 string nonFieldAttribute() { result = ["doctype", "meta", "flags", "docstatus", "idx", "_doc_before_save"] }
 
