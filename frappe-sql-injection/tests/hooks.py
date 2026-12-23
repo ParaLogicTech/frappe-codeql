@@ -4,3 +4,7 @@ doc_events = {
 		"on_update": ["hook_fns.update_customer", "frappe.some_frappe_hook"],
 	},
 }
+
+override_doctype_class = {
+	"Lead": "override_classes.LeadApp",
+}

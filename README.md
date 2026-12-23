@@ -15,8 +15,10 @@ from them without escaping.
   severity, noisier; triage its alerts and turn real ones into models in `Frappe.qll`.
 
 A scan only contains the app being scanned, so frappe and the app's other dependencies are modelled in `Frappe.qll`:
-their sanitizers, pass-through functions and controller base classes. DocType controllers imported from another
-app's DocType modules are recognised by their module path.
+their sanitizers, pass-through functions and controller base classes. DocType controllers are recognised even when
+they extend another app's class: a class named after its DocType's folder, a class named in `override_doctype_class`,
+the classes of the same app that these extend, and classes that extend a controller imported from another app's
+DocType module.
 
 ## Using it in an app
 
