@@ -34,3 +34,6 @@ jobs:
 
       - name: Run query tests
         run: codeql test run frappe-sql-injection/tests
+
+      - name: Check the field list in a real scan
+        run: frappe-sql-injection/tests/check_real_scan.sh
