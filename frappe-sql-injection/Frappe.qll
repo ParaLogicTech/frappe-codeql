@@ -4,6 +4,7 @@ import python
 import semmle.python.dataflow.new.DataFlow
 import semmle.python.ApiGraphs
 import semmle.python.dataflow.new.BarrierGuards
+private import semmle.python.dataflow.new.internal.DataFlowDispatch as Dispatch
 
 API::Node frappe() { result = API::moduleImport("frappe") }
 
@@ -208,18 +209,7 @@ API::Node documentClass() {
   result = frappe().getMember("website").getMember("website_generator").getMember("WebsiteGenerator")
   or
   result = lowerAppDocTypeController()
-  or
-  exists(string mod, string cls | documentBaseClass(mod, cls) |
-    result = importedModule(mod, [1 .. 5]).getMember(cls)
-  )
 }
-
-/**
- * Holds if class `cls` of module `mod` (e.g. `erpnext.controllers.selling_controller`, `SellingController`) is a
- * base class of DocType controllers outside a DocType module. erpnext's are in `ext/erpnext.model.yml`; an app lists
- * a private app's in a data extension in its own repository (see the README).
- */
-extensible predicate documentBaseClass(string mod, string cls);
 
 /**
  * A DocType controller imported from another app, e.g. `from crm.crm.doctype.sales_person.sales_person import
@@ -249,9 +239,40 @@ private API::Node importedModule(string path, int depth) {
   )
 }
 
-/** A DocType controller: a class that extends a frappe Document class, directly or through other controllers. */
+/** A DocType's own controller: a class in `<x>/doctype/<dt>/<dt>.py` named after the DocType's folder. */
+predicate isOwnDocTypeController(Class c) {
+  exists(string mod, string folder |
+    mod = c.getEnclosingModule().getName() and
+    folder = mod.regexpCapture("(.+\\.)?doctype\\.(\\w+)\\.(\\w+)", 2) and
+    folder = mod.regexpCapture("(.+\\.)?doctype\\.(\\w+)\\.(\\w+)", 3) and
+    c.getName().toLowerCase() = folder.replaceAll("_", "")
+  )
+}
+
+/** A class named in an app's `override_doctype_class` hook, e.g. `"Lead": "app.overrides.lead_hooks.LeadApp"`. */
+predicate isDocTypeClassOverride(Class c) {
+  exists(AssignStmt a, StringLiteral s |
+    a.getEnclosingModule().getName().regexpMatch("(.*\\.)?hooks") and
+    a.getATarget().(Name).getId() = "override_doctype_class" and
+    s.getParentNode+() = a.getValue() and
+    c.getScope() instanceof Module and
+    s.getText() = c.getEnclosingModule().getName() + "." + c.getName()
+  )
+}
+
+/**
+ * A DocType controller. Only the scanned app is in the database, so a controller that extends another app's class
+ * can't always be followed up to `Document`. It's a class that extends a known document class, a DocType's own
+ * controller, a class that overrides one, or a class of the same app that any of these extend.
+ */
 class DocumentController extends Class {
-  DocumentController() { this.getParent() = documentClass().getASubclass+().asSource().asExpr() }
+  DocumentController() {
+    this.getParent() = documentClass().getASubclass+().asSource().asExpr()
+    or
+    exists(Class c | isOwnDocTypeController(c) or isDocTypeClassOverride(c) |
+      this = Dispatch::getADirectSuperclass*(c)
+    )
+  }
 }
 
 /** A function listed in an app's `doc_events` hook, e.g. `"validate": "app.module.function"`. */

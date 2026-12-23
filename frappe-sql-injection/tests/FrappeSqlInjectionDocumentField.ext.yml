@@ -1,6 +1,0 @@
-extensions:
-  - addsTo:
-      pack: paralogic/frappe-sql-injection
-      extensible: documentBaseClass
-    data:
-      - ["lower_app.controllers.base_controller", "BaseController"]

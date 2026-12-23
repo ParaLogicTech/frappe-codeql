@@ -15,9 +15,10 @@ from them without escaping.
   severity, noisier; triage its alerts and turn real ones into models in `Frappe.qll`.
 
 A scan only contains the app being scanned, so frappe and the app's other dependencies are modelled in `Frappe.qll`:
-their sanitizers, pass-through functions and controller base classes. DocType controllers imported from another
-app's DocType modules are recognised by their module path. Base classes outside DocType modules have to be
-listed; erpnext's are (see "Base classes from other apps").
+their sanitizers, pass-through functions and controller base classes. DocType controllers are recognised even when
+they extend another app's class: a class named after its DocType's folder, a class named in `override_doctype_class`,
+the classes of the same app that these extend, and classes that extend a controller imported from another app's
+DocType module.
 
 ## Using it in an app
 
@@ -46,36 +47,6 @@ database doesn't include DocType JSON. In the workflow, before `codeql-action/in
 
 and add `/codeql_frappe_field_types.py` to the app's `.gitignore`.
 
-### Base classes from other apps
-
-Controllers that extend another app's base class outside a DocType module (e.g. erpnext's `SellingController`) are only
-seen as documents if that class is listed. erpnext's are, in `frappe-sql-injection/ext/erpnext.model.yml`. This
-repository is public, so an app that extends a private app's base class lists it in its own repository. CodeQL loads
-the files in `.github/codeql/extensions` by itself.
-
-`.github/codeql/extensions/base-classes/qlpack.yml`:
-
-```yaml
-name: my-app/base-classes
-version: 0.0.1
-library: true
-extensionTargets:
-  paralogic/frappe-sql-injection: "*"
-dataExtensions:
-  - "*.model.yml"
-```
-
-`.github/codeql/extensions/base-classes/base-classes.model.yml`, with a row of module and class name for each:
-
-```yaml
-extensions:
-  - addsTo:
-      pack: paralogic/frappe-sql-injection
-      extensible: documentBaseClass
-    data:
-      - ["other_app.controllers.base_controller", "BaseController"]
-```
-
 ## Scanning an app locally
 
 The CodeQL CLI needs the queries on disk, so clone this repo once (e.g. next to the bench) and `git pull` to update.
@@ -90,8 +61,6 @@ codeql database analyze /tmp/app-db ../frappe-codeql/frappe-sql-injection --form
 ```
 
 Unlike CI, a local scan doesn't apply `paths-ignore`: ignore results in `test_*.py` files.
-It also leaves out the app's `.github/codeql/extensions`, unless `codeql database create` gets
-`--codescanning-config=<file>` with the path of a config without `queries`.
 
 ## Tests
 
