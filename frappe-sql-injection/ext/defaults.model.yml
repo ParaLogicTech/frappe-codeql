@@ -1,6 +1,0 @@
-# Extensible predicates need at least one definition, even an empty one. Apps add their rows in their own repository.
-extensions:
-  - addsTo:
-      pack: paralogic/frappe-sql-injection
-      extensible: documentBaseClass
-    data: []

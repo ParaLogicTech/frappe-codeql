@@ -1,0 +1,13 @@
+# erpnext's base classes of DocType controllers. Private apps list theirs in their own repository (see the README)
+extensions:
+  - addsTo:
+      pack: paralogic/frappe-sql-injection
+      extensible: documentBaseClass
+    data:
+      - ["erpnext.controllers.status_updater", "StatusUpdaterERP"]
+      - ["erpnext.utilities.transaction_base", "TransactionBase"]
+      - ["erpnext.controllers.accounts_controller", "AccountsController"]
+      - ["erpnext.controllers.stock_controller", "StockController"]
+      - ["erpnext.controllers.transaction_controller", "TransactionController"]
+      - ["erpnext.controllers.selling_controller", "SellingController"]
+      - ["erpnext.controllers.buying_controller", "BuyingController"]

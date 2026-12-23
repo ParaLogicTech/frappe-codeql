@@ -44,18 +44,21 @@ edges
 | hook_fns.py:16:15:16:17 | ControlFlowNode for doc | hook_fns.py:17:56:17:58 | ControlFlowNode for doc | provenance |  |
 | hook_fns.py:17:56:17:58 | ControlFlowNode for doc | hook_fns.py:17:56:17:64 | ControlFlowNode for Attribute | provenance | Config |
 | hook_fns.py:17:56:17:64 | ControlFlowNode for Attribute | hook_fns.py:17:16:17:67 | ControlFlowNode for Fstring | provenance |  |
-| lower_apps.py:10:15:10:18 | ControlFlowNode for self | lower_apps.py:11:50:11:53 | ControlFlowNode for self | provenance |  |
-| lower_apps.py:11:50:11:53 | ControlFlowNode for self | lower_apps.py:11:50:11:63 | ControlFlowNode for Attribute | provenance | Config |
-| lower_apps.py:11:50:11:63 | ControlFlowNode for Attribute | lower_apps.py:11:17:11:66 | ControlFlowNode for Fstring | provenance |  |
-| lower_apps.py:15:15:15:18 | ControlFlowNode for self | lower_apps.py:16:50:16:53 | ControlFlowNode for self | provenance |  |
-| lower_apps.py:16:50:16:53 | ControlFlowNode for self | lower_apps.py:16:50:16:61 | ControlFlowNode for Attribute | provenance | Config |
-| lower_apps.py:16:50:16:61 | ControlFlowNode for Attribute | lower_apps.py:16:17:16:64 | ControlFlowNode for Fstring | provenance |  |
-| lower_apps.py:20:15:20:18 | ControlFlowNode for self | lower_apps.py:21:50:21:53 | ControlFlowNode for self | provenance |  |
-| lower_apps.py:21:50:21:53 | ControlFlowNode for self | lower_apps.py:21:50:21:67 | ControlFlowNode for Attribute | provenance | Config |
-| lower_apps.py:21:50:21:67 | ControlFlowNode for Attribute | lower_apps.py:21:17:21:70 | ControlFlowNode for Fstring | provenance |  |
-| lower_apps.py:30:15:30:18 | ControlFlowNode for self | lower_apps.py:31:50:31:53 | ControlFlowNode for self | provenance |  |
-| lower_apps.py:31:50:31:53 | ControlFlowNode for self | lower_apps.py:31:50:31:61 | ControlFlowNode for Attribute | provenance | Config |
-| lower_apps.py:31:50:31:61 | ControlFlowNode for Attribute | lower_apps.py:31:17:31:64 | ControlFlowNode for Fstring | provenance |  |
+| lower_apps.py:11:15:11:18 | ControlFlowNode for self | lower_apps.py:12:50:12:53 | ControlFlowNode for self | provenance |  |
+| lower_apps.py:12:50:12:53 | ControlFlowNode for self | lower_apps.py:12:50:12:63 | ControlFlowNode for Attribute | provenance | Config |
+| lower_apps.py:12:50:12:63 | ControlFlowNode for Attribute | lower_apps.py:12:17:12:66 | ControlFlowNode for Fstring | provenance |  |
+| lower_apps.py:16:15:16:18 | ControlFlowNode for self | lower_apps.py:17:50:17:53 | ControlFlowNode for self | provenance |  |
+| lower_apps.py:17:50:17:53 | ControlFlowNode for self | lower_apps.py:17:50:17:61 | ControlFlowNode for Attribute | provenance | Config |
+| lower_apps.py:17:50:17:61 | ControlFlowNode for Attribute | lower_apps.py:17:17:17:64 | ControlFlowNode for Fstring | provenance |  |
+| lower_apps.py:21:15:21:18 | ControlFlowNode for self | lower_apps.py:22:50:22:53 | ControlFlowNode for self | provenance |  |
+| lower_apps.py:22:50:22:53 | ControlFlowNode for self | lower_apps.py:22:50:22:67 | ControlFlowNode for Attribute | provenance | Config |
+| lower_apps.py:22:50:22:67 | ControlFlowNode for Attribute | lower_apps.py:22:17:22:70 | ControlFlowNode for Fstring | provenance |  |
+| lower_apps.py:31:15:31:18 | ControlFlowNode for self | lower_apps.py:32:50:32:53 | ControlFlowNode for self | provenance |  |
+| lower_apps.py:32:50:32:53 | ControlFlowNode for self | lower_apps.py:32:50:32:61 | ControlFlowNode for Attribute | provenance | Config |
+| lower_apps.py:32:50:32:61 | ControlFlowNode for Attribute | lower_apps.py:32:17:32:64 | ControlFlowNode for Fstring | provenance |  |
+| lower_apps.py:41:15:41:18 | ControlFlowNode for self | lower_apps.py:42:50:42:53 | ControlFlowNode for self | provenance |  |
+| lower_apps.py:42:50:42:53 | ControlFlowNode for self | lower_apps.py:42:50:42:61 | ControlFlowNode for Attribute | provenance | Config |
+| lower_apps.py:42:50:42:61 | ControlFlowNode for Attribute | lower_apps.py:42:17:42:64 | ControlFlowNode for Fstring | provenance |  |
 nodes
 | controller.py:7:16:7:19 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
 | controller.py:8:17:8:73 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
@@ -108,22 +111,26 @@ nodes
 | hook_fns.py:17:16:17:67 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
 | hook_fns.py:17:56:17:58 | ControlFlowNode for doc | semmle.label | ControlFlowNode for doc |
 | hook_fns.py:17:56:17:64 | ControlFlowNode for Attribute | semmle.label | ControlFlowNode for Attribute |
-| lower_apps.py:10:15:10:18 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
-| lower_apps.py:11:17:11:66 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
-| lower_apps.py:11:50:11:53 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
-| lower_apps.py:11:50:11:63 | ControlFlowNode for Attribute | semmle.label | ControlFlowNode for Attribute |
-| lower_apps.py:15:15:15:18 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
-| lower_apps.py:16:17:16:64 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
-| lower_apps.py:16:50:16:53 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
-| lower_apps.py:16:50:16:61 | ControlFlowNode for Attribute | semmle.label | ControlFlowNode for Attribute |
-| lower_apps.py:20:15:20:18 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
-| lower_apps.py:21:17:21:70 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
-| lower_apps.py:21:50:21:53 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
-| lower_apps.py:21:50:21:67 | ControlFlowNode for Attribute | semmle.label | ControlFlowNode for Attribute |
-| lower_apps.py:30:15:30:18 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
-| lower_apps.py:31:17:31:64 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
-| lower_apps.py:31:50:31:53 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
-| lower_apps.py:31:50:31:61 | ControlFlowNode for Attribute | semmle.label | ControlFlowNode for Attribute |
+| lower_apps.py:11:15:11:18 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
+| lower_apps.py:12:17:12:66 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
+| lower_apps.py:12:50:12:53 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
+| lower_apps.py:12:50:12:63 | ControlFlowNode for Attribute | semmle.label | ControlFlowNode for Attribute |
+| lower_apps.py:16:15:16:18 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
+| lower_apps.py:17:17:17:64 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
+| lower_apps.py:17:50:17:53 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
+| lower_apps.py:17:50:17:61 | ControlFlowNode for Attribute | semmle.label | ControlFlowNode for Attribute |
+| lower_apps.py:21:15:21:18 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
+| lower_apps.py:22:17:22:70 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
+| lower_apps.py:22:50:22:53 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
+| lower_apps.py:22:50:22:67 | ControlFlowNode for Attribute | semmle.label | ControlFlowNode for Attribute |
+| lower_apps.py:31:15:31:18 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
+| lower_apps.py:32:17:32:64 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
+| lower_apps.py:32:50:32:53 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
+| lower_apps.py:32:50:32:61 | ControlFlowNode for Attribute | semmle.label | ControlFlowNode for Attribute |
+| lower_apps.py:41:15:41:18 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
+| lower_apps.py:42:17:42:64 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
+| lower_apps.py:42:50:42:53 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
+| lower_apps.py:42:50:42:61 | ControlFlowNode for Attribute | semmle.label | ControlFlowNode for Attribute |
 subpaths
 #select
 | controller.py:8:17:8:73 | ControlFlowNode for Fstring | controller.py:7:16:7:19 | ControlFlowNode for self | controller.py:8:17:8:73 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | controller.py:7:16:7:19 | ControlFlowNode for self | fields of this document |
@@ -136,7 +143,8 @@ subpaths
 | hook_fns.py:5:16:5:68 | ControlFlowNode for Fstring | hook_fns.py:4:23:4:25 | ControlFlowNode for doc | hook_fns.py:5:16:5:68 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | hook_fns.py:4:23:4:25 | ControlFlowNode for doc | fields of this document |
 | hook_fns.py:13:17:13:70 | ControlFlowNode for Fstring | hook_fns.py:11:21:11:23 | ControlFlowNode for doc | hook_fns.py:13:17:13:70 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | hook_fns.py:11:21:11:23 | ControlFlowNode for doc | fields of this document |
 | hook_fns.py:17:16:17:67 | ControlFlowNode for Fstring | hook_fns.py:4:23:4:25 | ControlFlowNode for doc | hook_fns.py:17:16:17:67 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | hook_fns.py:4:23:4:25 | ControlFlowNode for doc | fields of this document |
-| lower_apps.py:11:17:11:66 | ControlFlowNode for Fstring | lower_apps.py:10:15:10:18 | ControlFlowNode for self | lower_apps.py:11:17:11:66 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | lower_apps.py:10:15:10:18 | ControlFlowNode for self | fields of this document |
-| lower_apps.py:16:17:16:64 | ControlFlowNode for Fstring | lower_apps.py:15:15:15:18 | ControlFlowNode for self | lower_apps.py:16:17:16:64 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | lower_apps.py:15:15:15:18 | ControlFlowNode for self | fields of this document |
-| lower_apps.py:21:17:21:70 | ControlFlowNode for Fstring | lower_apps.py:20:15:20:18 | ControlFlowNode for self | lower_apps.py:21:17:21:70 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | lower_apps.py:20:15:20:18 | ControlFlowNode for self | fields of this document |
-| lower_apps.py:31:17:31:64 | ControlFlowNode for Fstring | lower_apps.py:30:15:30:18 | ControlFlowNode for self | lower_apps.py:31:17:31:64 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | lower_apps.py:30:15:30:18 | ControlFlowNode for self | fields of this document |
+| lower_apps.py:12:17:12:66 | ControlFlowNode for Fstring | lower_apps.py:11:15:11:18 | ControlFlowNode for self | lower_apps.py:12:17:12:66 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | lower_apps.py:11:15:11:18 | ControlFlowNode for self | fields of this document |
+| lower_apps.py:17:17:17:64 | ControlFlowNode for Fstring | lower_apps.py:16:15:16:18 | ControlFlowNode for self | lower_apps.py:17:17:17:64 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | lower_apps.py:16:15:16:18 | ControlFlowNode for self | fields of this document |
+| lower_apps.py:22:17:22:70 | ControlFlowNode for Fstring | lower_apps.py:21:15:21:18 | ControlFlowNode for self | lower_apps.py:22:17:22:70 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | lower_apps.py:21:15:21:18 | ControlFlowNode for self | fields of this document |
+| lower_apps.py:32:17:32:64 | ControlFlowNode for Fstring | lower_apps.py:31:15:31:18 | ControlFlowNode for self | lower_apps.py:32:17:32:64 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | lower_apps.py:31:15:31:18 | ControlFlowNode for self | fields of this document |
+| lower_apps.py:42:17:42:64 | ControlFlowNode for Fstring | lower_apps.py:41:15:41:18 | ControlFlowNode for self | lower_apps.py:42:17:42:64 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | lower_apps.py:41:15:41:18 | ControlFlowNode for self | fields of this document |

@@ -16,8 +16,8 @@ from them without escaping.
 
 A scan only contains the app being scanned, so frappe and the app's other dependencies are modelled in `Frappe.qll`:
 their sanitizers, pass-through functions and controller base classes. DocType controllers imported from another
-app's DocType modules are recognised by their module path. Base classes outside DocType modules have to be listed by
-each app (see "Base classes from other apps").
+app's DocType modules are recognised by their module path. Base classes outside DocType modules have to be
+listed; erpnext's are (see "Base classes from other apps").
 
 ## Using it in an app
 
@@ -48,9 +48,10 @@ and add `/codeql_frappe_field_types.py` to the app's `.gitignore`.
 
 ### Base classes from other apps
 
-An app whose controllers extend another app's base class outside a DocType module (e.g. erpnext's `SellingController`)
-lists it in its own repository, or the queries won't see those controllers as documents. CodeQL loads the files in
-`.github/codeql/extensions` by itself.
+Controllers that extend another app's base class outside a DocType module (e.g. erpnext's `SellingController`) are only
+seen as documents if that class is listed. erpnext's are, in `frappe-sql-injection/ext/erpnext.model.yml`. This
+repository is public, so an app that extends a private app's base class lists it in its own repository. CodeQL loads
+the files in `.github/codeql/extensions` by itself.
 
 `.github/codeql/extensions/base-classes/qlpack.yml`:
 
@@ -72,7 +73,7 @@ extensions:
       pack: paralogic/frappe-sql-injection
       extensible: documentBaseClass
     data:
-      - ["erpnext.controllers.selling_controller", "SellingController"]
+      - ["other_app.controllers.base_controller", "BaseController"]
 ```
 
 ## Scanning an app locally

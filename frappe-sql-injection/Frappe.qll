@@ -216,8 +216,8 @@ API::Node documentClass() {
 
 /**
  * Holds if class `cls` of module `mod` (e.g. `erpnext.controllers.selling_controller`, `SellingController`) is a
- * base class of DocType controllers outside a DocType module. Each app lists the ones it inherits from lower apps in
- * a data extension in its own repository (see the README).
+ * base class of DocType controllers outside a DocType module. erpnext's are in `ext/erpnext.model.yml`; an app lists
+ * a private app's in a data extension in its own repository (see the README).
  */
 extensible predicate documentBaseClass(string mod, string cls);
 
