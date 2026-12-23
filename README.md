@@ -35,8 +35,9 @@ paths-ignore:
 ```
 
 The queries read the app's Link and Select fieldnames from a module generated before the scan, since CodeQL's
-database doesn't include DocType JSON. The list doesn't apply to classes in `override_doctype_class` or `doc_events`
-functions, whose DocType may be another app's: their fields all count as free text. In the workflow, before `codeql-action/init`:
+database doesn't include DocType JSON. The list doesn't apply where the document's DocType may be another app's: in
+classes in `override_doctype_class`, the app's classes they extend, and `doc_events` functions. Their fields all count
+as free text. In the workflow, before `codeql-action/init`:
 
 ```yaml
 - name: List Link and Select fields
