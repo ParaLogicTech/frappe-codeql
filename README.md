@@ -16,7 +16,8 @@ from them without escaping.
 
 A scan only contains the app being scanned, so frappe and the app's other dependencies are modelled in `Frappe.qll`:
 their sanitizers, pass-through functions and controller base classes. DocType controllers imported from another
-app's DocType modules are recognised by their module path.
+app's DocType modules are recognised by their module path. Base classes outside DocType modules have to be listed by
+each app (see "Base classes from other apps").
 
 ## Using it in an app
 
@@ -45,6 +46,35 @@ database doesn't include DocType JSON. In the workflow, before `codeql-action/in
 
 and add `/codeql_frappe_field_types.py` to the app's `.gitignore`.
 
+### Base classes from other apps
+
+An app whose controllers extend another app's base class outside a DocType module (e.g. erpnext's `SellingController`)
+lists it in its own repository, or the queries won't see those controllers as documents. CodeQL loads the files in
+`.github/codeql/extensions` by itself.
+
+`.github/codeql/extensions/base-classes/qlpack.yml`:
+
+```yaml
+name: my-app/base-classes
+version: 0.0.1
+library: true
+extensionTargets:
+  paralogic/frappe-sql-injection: "*"
+dataExtensions:
+  - "*.model.yml"
+```
+
+`.github/codeql/extensions/base-classes/base-classes.model.yml`, with a row of module and class name for each:
+
+```yaml
+extensions:
+  - addsTo:
+      pack: paralogic/frappe-sql-injection
+      extensible: documentBaseClass
+    data:
+      - ["erpnext.controllers.selling_controller", "SellingController"]
+```
+
 ## Scanning an app locally
 
 The CodeQL CLI needs the queries on disk, so clone this repo once (e.g. next to the bench) and `git pull` to update.
@@ -59,6 +89,8 @@ codeql database analyze /tmp/app-db ../frappe-codeql/frappe-sql-injection --form
 ```
 
 Unlike CI, a local scan doesn't apply `paths-ignore`: ignore results in `test_*.py` files.
+It also leaves out the app's `.github/codeql/extensions`, unless `codeql database create` gets
+`--codescanning-config=<file>` with the path of a config without `queries`.
 
 ## Tests
 

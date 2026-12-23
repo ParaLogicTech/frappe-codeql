@@ -3,6 +3,7 @@ from frappe.contacts.doctype.address.address import Address
 
 from crm.crm.doctype.lead.lead import Lead, LeadNotAllowedError
 from crm.crm.doctype.sales_person.sales_person import SalesPerson
+from lower_app.controllers.base_controller import BaseController, OtherClass
 
 
 class LeadOverride(Lead):
@@ -23,3 +24,13 @@ class AddressOverride(Address):
 class LeadError(LeadNotAllowedError):
 	def run(self):
 		frappe.db.sql(f"select * from tabX where a = '{self.value}'")
+
+
+class ListedBaseClass(BaseController):
+	def validate(self):
+		frappe.db.sql(f"select * from tabX where a = '{self.remarks}'")  # BAD (listed in *.ext.yml)
+
+
+class UnlistedBaseClass(OtherClass):
+	def run(self):
+		frappe.db.sql(f"select * from tabX where a = '{self.remarks}'")

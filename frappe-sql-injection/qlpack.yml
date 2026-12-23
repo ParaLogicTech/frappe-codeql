@@ -3,3 +3,5 @@ version: 0.0.1
 extractor: python
 dependencies:
   codeql/python-all: "*"
+dataExtensions:
+  - ext/*.model.yml

@@ -208,7 +208,18 @@ API::Node documentClass() {
   result = frappe().getMember("website").getMember("website_generator").getMember("WebsiteGenerator")
   or
   result = lowerAppDocTypeController()
+  or
+  exists(string mod, string cls | documentBaseClass(mod, cls) |
+    result = importedModule(mod, [1 .. 5]).getMember(cls)
+  )
 }
+
+/**
+ * Holds if class `cls` of module `mod` (e.g. `erpnext.controllers.selling_controller`, `SellingController`) is a
+ * base class of DocType controllers outside a DocType module. Each app lists the ones it inherits from lower apps in
+ * a data extension in its own repository (see the README).
+ */
+extensible predicate documentBaseClass(string mod, string cls);
 
 /**
  * A DocType controller imported from another app, e.g. `from crm.crm.doctype.sales_person.sales_person import
